@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>MY TODO APP</title>
+     <style>
+          * {
+               margin: 0;
+               padding: 0;
+               box-sizing: border-box;
+          }
+
+          body {
+               font-family: Arial, Helvetica, sans-serif;
+               display: flex;
+               justify-content: center;
+               align-items: center;
+               min-height: 100vh;
+               background: url(IMAGES/emoji/image-stand-out.jpg);
+          }
+
+          .container {
+               display: flex;
+               justify-content: center;
+               align-items: center;
+               width: 100%;
+               height: 100%;
+               padding: 0 20px;
+          }
+
+          .todo-app {
+               width: 100%;
+               max-width: 400px;
+               padding: 2rem;
+               display: flex;
+               align-items: center;
+               justify-content: center;
+               flex-direction: column;
+               gap: 30px;
+               color: white;
+               border-radius: 20px;
+               box-shadow: 0 0 100px rgb(0, 0, 0, 0.5);
+               border: 3px solid rgb(225, 225, 225, 0.18);
+               backdrop-filter: blur(100px);
+          }
+
+          .todo-app h1 {
+               font-size: 2rem;
+          }
+
+
+     </style>
+</head>
+<body>
+     <div class="container">
+          <div class="todo-app">
+               <h1>To-Do APP</h1>
+
+               <form class="input-area">
+                    <input type="text" id="task-input" placeholder="Imter a new task.....">
+                    <button type="submit" id="add-task-btn">+</button>
+               </form>
+               <div class="todos-container">
+                    <ul id="task-list">
+                         <img style="width: 100px;" src="IMAGES/emoji/rock-emoji.png" alt="">
+                    </ul>
+               </div>
+          </div>
+     </div>
+</body>
+</html>

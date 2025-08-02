@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>MY PROJECT</title>
+     <style>             
+        body {
+          background-color: rgb(193, 188, 188);
+          font-family: Arial, sans-serif;
+          padding: 0;
+          margin: 0;
+        }
+
+        h1 {
+          font-size: 50px;
+          margin-top: 100px;
+          text-align: center;
+        }
+
+        p {
+          font-size: 20px;
+          text-align: center;
+          margin-bottom: 25px;
+        }
+
+        .buttons {
+          display: flex;
+          justify-content: center;
+          margin: 40px 0;
+        }
+
+        #user-score {
+          color: green;
+        }
+
+        #computer-score {
+          color: red;
+        }
+
+        img {
+          width: 120px;
+        }
+
+        button {
+          border: 3px solid black;
+          border-radius: 50%;
+          margin: 0 12px;
+          padding: 15px;
+          cursor: pointer;
+          transition: all .3s ease-in-out;
+        }
+
+        button:hover {
+          opacity: 0.6;
+        }
+
+        #rock {
+          background-color: red;
+        }
+
+        #paper {
+          background-color: skyblue;
+        }
+
+        #scissor {
+          background-color: green;
+        }
+
+        .img {
+          font-size: 80px;
+        }
+     </style>
+
+
+</head>
+<body>
+  
+     <h1>Rock Paper Scissors Game</h1>
+
+     <p>Choose your move:</p>
+
+     <div class="buttons">
+      <!--
+                <button id="rock"><img src="IMAGES/emoji/rock-emoji.png" alt=""></button>
+          <button id="paper"><img src="IMAGES/emoji/paper-emoji.png" alt=""></button>
+          <button id="scissor"><img src="IMAGES/emoji/scissors-emoji.png" alt=""></button>
+      -->
+
+      <button class="img" id="rock">&#X1F44A;</button>
+      <button class="img" id="paper">&#X1f590;</button>
+      <button class="img" id="scissor">&#X270C;</button>
+
+     </div>
+
+     <p id="result">you won</p>
+
+     <p id="scores">
+          Your Score: <span id="user-score">0</span>
+          Computer Score: <span id="computer-score">0</span>
+          Ties: <span id="ties">0</span>
+     </p>
+
+     
+   
+     <script>
+          const buttons = document.querySelectorAll("button");
+
+
+          const resultEl = document.getElementById("result");
+
+          const playerScoreEl = document.getElementById("user-score");
+
+          const computerScoreEl = document.getElementById("computer-score");
+
+          const tiesEl = document.getElementById("ties");
+
+          let tiesScore = 0;
+          let playerScore = 0;
+          let computerScore = 0;
+
+          buttons.forEach((button) => {
+               button.addEventListener("click", ()=> {
+                  const result = playRound(button.id, computerPlay());   
+                  resultEl.textContent = result;
+                                   
+               });
+          });
+
+     function computerPlay() {
+          const choices = ["rock", "paper", "scissors"];
+          const randomChoice = Math.floor(Math.random() * choices.length);
+          return choices[randomChoice];
+     }
+
+     function playRound(playerSelection,computerSelection) {
+          if (playerSelection === computerSelection) {
+              tiesScore++;
+              tiesEl.textContent = tiesScore;
+              return "It`s a Tie!"               
+          } else if (
+               (playerSelection === "rock" &&
+               computerSelection === "scissors") ||
+               (playerSelection === "paper" &&
+               computerSelection === "rock") ||
+               (playerSelection === "scissors" &&
+               computerSelection === "paper")
+          ) {
+               playerScore++;
+               playerScoreEl.textContent = playerScore;
+               return "You win!   " +  playerSelection      +  "    beats  "  +  computerSelection;
+          } else {
+               computerScore++
+               computerScoreEl.textContent = computerScore;
+               return "You lose!   " +   playerSelection       +"     beats   "   +  computerSelection;
+          }
+     }
+    
+     </script>
+</body>
+</html>
